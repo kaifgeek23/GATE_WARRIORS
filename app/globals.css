@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 224 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 40% 12%;
+    --sidebar: 222 30% 96%;
+    --muted: 220 24% 94%;
+    --muted-foreground: 222 14% 42%;
+    --secondary: 222 26% 92%;
+    --secondary-foreground: 224 40% 16%;
+    --accent: 252 60% 95%;
+    --accent-foreground: 258 60% 38%;
+    --primary: 259 72% 56%;
+    --primary-foreground: 0 0% 100%;
+    --blue: 221 83% 55%;
+    --cyan: 189 85% 40%;
+    --success: 152 60% 38%;
+    --warning: 36 92% 46%;
+    --danger: 354 72% 52%;
+    --border: 222 20% 88%;
+    --input: 222 20% 86%;
+    --ring: 259 72% 56%;
+    --shadow: 224 40% 20%;
+    --chart-1: #6a3fd9;
+    --chart-2: #0588a6;
+    --chart-grid: hsl(222 20% 90%);
+  }
+  .dark {
+    --background: 225 38% 6%;
+    --foreground: 220 30% 94%;
+    --card: 224 34% 9.5%;
+    --card-foreground: 220 30% 94%;
+    --sidebar: 225 38% 7.5%;
+    --muted: 224 26% 14%;
+    --muted-foreground: 222 14% 64%;
+    --secondary: 224 26% 15%;
+    --secondary-foreground: 220 30% 92%;
+    --accent: 258 40% 18%;
+    --accent-foreground: 258 90% 84%;
+    --primary: 259 86% 70%;
+    --primary-foreground: 225 38% 8%;
+    --blue: 217 91% 66%;
+    --cyan: 187 80% 58%;
+    --success: 152 58% 52%;
+    --warning: 38 92% 60%;
+    --danger: 354 82% 66%;
+    --border: 224 24% 17%;
+    --input: 224 24% 20%;
+    --ring: 259 86% 70%;
+    --shadow: 225 50% 2%;
+    --chart-1: #a07bf3;
+    --chart-2: #22a8c0;
+    --chart-grid: hsl(224 24% 16%);
+  }
+  * { @apply border-border; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+  ::selection { background: hsl(var(--primary) / 0.3); }
+}
+
+@layer components {
+  .page-title { @apply font-display text-2xl font-semibold tracking-tight sm:text-3xl; }
+  .page-sub { @apply mt-1 text-sm text-muted-foreground; }
+  .stat-num { @apply font-display text-2xl font-semibold tabular-nums tracking-tight; }
+  .grid-bg {
+    background-image: radial-gradient(hsl(var(--primary) / 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* Markdown + maths inside question statements & notes */
+.prose-gw { @apply text-[0.95rem] leading-relaxed; }
+.prose-gw p { @apply my-2; }
+.prose-gw ul { @apply my-2 list-disc pl-5; }
+.prose-gw ol { @apply my-2 list-decimal pl-5; }
+.prose-gw li { @apply my-0.5; }
+.prose-gw strong { @apply font-semibold text-foreground; }
+.prose-gw code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em]; }
+.prose-gw pre { @apply my-3 overflow-x-auto rounded-md border bg-muted/60 p-3; }
+.prose-gw pre code { @apply bg-transparent p-0; }
+.prose-gw table { @apply my-3 w-full border-collapse text-sm; }
+.prose-gw th, .prose-gw td { @apply border px-2.5 py-1.5 text-left align-top; }
+.prose-gw th { @apply bg-muted/60 font-semibold; }
+.prose-gw h1, .prose-gw h2, .prose-gw h3 { @apply mb-2 mt-4 font-semibold; }
+.prose-gw .katex-display { @apply my-3 overflow-x-auto overflow-y-hidden py-1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
