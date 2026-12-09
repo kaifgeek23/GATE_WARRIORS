@@ -1,6 +1,6 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { TaskView } from '@/components/plan/task-item';
+import type { TaskView } from '@/lib/task-links';
 
 export const TASK_SELECT = 'id, kind, title, objective, est_minutes, target_count, status, scheduled_date, rescheduled_from, topic_id, day_number, sort_order, topics(slug), subjects(slug, name)';
 

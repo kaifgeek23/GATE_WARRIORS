@@ -9,7 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Progress, Ring } from '@/components/ui/progress';
 import { EmptyState } from '@/components/ui/empty-state';
 import { StatCard } from '@/components/stat-card';
-import { TaskItem, taskHref } from '@/components/plan/task-item';
+import { TaskItem } from '@/components/plan/task-item';
+import { taskHref } from '@/lib/task-links';
 import { BarSeriesChart, LineSeriesChart } from '@/components/charts/charts';
 
 export const metadata = { title: 'Dashboard' };
